@@ -4,27 +4,27 @@ pipeline {
     stages {
         stage('Checkout') {
             steps {
-                echo 'Jenkins pipeline started!'
+                echo 'Code checkout completed!'
             }
         }
 
-        stage('Build') {
+        stage('Build Docker Image') {
             steps {
-                echo 'Building Flask application...'
-                sh 'ls -la'
+                echo 'Building Flask Docker image...'
+                sh 'docker build -t jenkins-flask-app:${BUILD_NUMBER} .'
             }
         }
 
-        stage('Test') {
+        stage('Test Docker Image') {
             steps {
-                echo 'Testing Flask application...'
-                sh 'python3 --version'
+                echo 'Testing Flask application inside Docker...'
+                sh 'docker run --rm --entrypoint python jenkins-flask-app:${BUILD_NUMBER} -c "import flask; print(\'Flask application test successful!\')"'
             }
         }
 
         stage('Finish') {
             steps {
-                echo 'Jenkins pipeline completed successfully!'
+                echo 'Jenkins Docker pipeline completed!'
             }
         }
     }
